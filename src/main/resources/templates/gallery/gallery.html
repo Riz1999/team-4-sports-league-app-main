@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="/navbarcss/navbar.css"> <!-- Link to Navbar CSS -->
+    <link rel="stylesheet" href="/gallery/stylesheet/gallery.css"> <!-- Link to Gallery-specific CSS -->
+</head>
+<body>
+<!-- Navbar Section -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="main-content">
+    <!-- Upload Form Section -->
+    <section sec:authorize="isAuthenticated()" class="upload-section">
+        <form class="image-form" action="/gallery/upload" method="post" enctype="multipart/form-data">
+            <!-- Custom file upload button -->
+            <label for="file-upload" class="custom-file-upload"></label>
+            <input id="file-upload" type="file" name="file" accept="image/*" required />
+            <button class="upload-button" type="submit">Upload image</button>
+        </form>
+    </section>
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div th:each="item : ${gallery}" class="gallery-item">
+            <img th:src="'data:image/png;base64,' + ${item.base64Image}" alt="Uploaded Image" />
+        </div>
+    </section>
+</main>
+<script src="/navbarjs/navbar.js"></script>
+</body>
+</html>

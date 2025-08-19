@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/navbarcss/navbar.css">
+    <link rel="stylesheet" type=text/css href="/authentication/stylesheet/auth.css">
+    <title>Login and Registration</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main>
+    <section class="form-container">
+        <article class="form-wrapper form-wrapper-login" th:classappend="${success != null ? '' : ' active-form'}">
+            <div th:if="${param.success}">
+                <p class="success-message" th:text="'Registration successful! You can now log in.'"></p>
+            </div>
+            <form class="form-login" aria-labelledby="login-form" method="post" th:action="@{/auth/login}">
+                <h2 class="form-title" id="login-form">Login to your account</h2>
+                <fieldset class="form-fieldset">
+
+                    <div class="form-group">
+                        <label for="login-email" class="form-label">Email</label>
+                        <div class="input-group">
+                            <input type="email" name="email" id="login-email" class="form-input"  th:value="${param.email}" placeholder="mail@creditsafeuk.com" required aria-describedby="email-helper">
+                            <i class='bx bx-envelope input-icon'></i>
+                        </div>
+                        <small id="email-helper" class="helper-text">Enter a valid email address</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" name="password" pattern=".{8,}" id="login-password" class="form-input" placeholder="Your password" required aria-describedby="password-helper">
+                            <i class='bx bx-lock input-icon'></i>
+                            <i class="bx bx-show toggle-password" id="toggle-login-password"></i>
+                        </div>
+                        <small id="password-helper" class="helper-text">At least 8 characters</small>
+                    </div>
+                    <div th:if="${param.error}">
+                        <p style="color: red;" th:text="${session.loginError}"></p>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                    <a href="#" class="forgot-password-link">Forgot password?</a>
+
+                </fieldset>
+            </form>
+            <p class="form-switch">Don't have an account? <a href="#" onclick="switchForm('form-wrapper-register', event)" class="switch-form-link">Register</a></p>
+        </article>
+        <article class="form-wrapper form-wrapper-register" th:classappend="${error != null ? ' active-form' : ''}">
+            <form action="/auth/register" method="POST" class="form-register" aria-labelledby="register-form">
+                <h2 class="form-title" id="register-form">Create a new account</h2>
+                <fieldset class="form-fieldset">
+                    <div th:if="${error}">
+                        <p style="color: red;" th:text="${error}"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email" class="form-label">Email</label>
+                        <div class="input-group">
+                            <input type="email" id="register-email" class="form-input" name="email" th:value="${user.email ?: ''}" placeholder="mail@creditsafeuk.com" required aria-describedby="register-email-helper">
+                            <i class='bx bx-envelope input-icon'></i>
+                        </div>
+                        <small id="register-email-helper" class="helper-text">Enter a valid email address</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-fullname" class="form-label">Full Name</label>
+                        <div class="input-group">
+                            <input type="text" id="register-fullname" class="form-input" name="fullName" th:value="${user.fullName ?: ''}" placeholder="Ian Cooper" required aria-describedby="register-fullname-helper">
+                            <i class='bx bx-user input-icon'></i>
+                        </div>
+                        <small id="register-fullname-helper" class="helper-text">Enter your full name</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" pattern=".{8,}" id="register-password" name="password" class="form-input" placeholder="Your password" required aria-describedby="register-password-helper">
+                            <i class='bx bx-lock input-icon'></i>
+                        </div>
+                        <small id="register-password-helper" class="helper-text">At least 8 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password" class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <input type="password" id="confirm-password" name="confirmPassword" class="form-input" placeholder="Re-enter your password" required aria-describedby="confirm-password-helper">
+                            <i class='bx bx-lock input-icon'></i>
+                        </div>
+                        <small id="confirm-password-helper" class="helper-text">Your confirm password should exactly match your password.</small>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                </fieldset>
+            </form>
+            <p class="form-switch">Already have an account? <a href="#" onclick="switchForm('form-wrapper-login', event)" class="switch-form-link">Login</a></p>
+        </article>
+    </section>
+</main>
+
+<script src="/authentication/javascript/auth.js"></script>
+<script src="/navbarjs/navbar.js"></script>
+</body>
+
+</html>

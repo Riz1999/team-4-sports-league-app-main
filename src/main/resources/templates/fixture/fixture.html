@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Fixtures</title>
+    <link th:href="@{/fixture/stylesheet/fixture.css}" rel="stylesheet">
+    <link th:href="@{/navbarcss/navbar.css}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<header>
+    <h1>Sports Fixtures</h1>
+</header>
+
+<main>
+    <div class="filter-buttons">
+        <button id="all-btn" class="active" aria-label="View All Fixtures">All</button>
+        <button id="upcoming-btn" aria-label="View Upcoming Fixtures">Upcoming</button>
+        <button id="played-btn" aria-label="View Played Fixtures">Played</button>
+    </div>
+
+    <div class="sport-buttons">
+        <button id="dart-btn" class="active" aria-label="View Dart Fixtures">Dart</button>
+        <button id="tennis-btn" aria-label="View Table Tennis Fixtures">Table Tennis</button>
+        <button id="pool-btn" aria-label="View Pool Fixtures">Pool</button>
+    </div>
+
+    <div id="dart-section" class="sport-section active">
+        <h2>Dart Fixtures</h2>
+        <div class="fixture-container">
+            <div class="fixture-item" th:each="fixture : ${fixtures}" th:if="${fixture.sportName} == 'Dart'">
+                <h3 th:text="${fixture.getPlayer1().getFullName()} + ' vs ' + ${fixture.getPlayer2().getFullName()}"></h3>
+                <div class="players">
+                    <div class="player">
+                        <span th:text="${fixture.getPlayer1().getFullName()}"></span>
+                        <span class="score" th:text="${fixture.player1Score}"></span>
+                    </div>
+                    <div class="player">
+                        <span class="score" th:text="${fixture.player2Score}"></span>
+                        <span th:text="${fixture.getPlayer2().getFullName()}"></span>
+                    </div>
+                </div>
+                <div class="status" th:text="${fixture.isFinished() ? 'Played' : 'Upcoming'}"></div>
+            </div>
+            <div class="no-matches" style="display:none;">No matches</div>
+        </div>
+    </div>
+
+    <div id="tennis-section" class="sport-section">
+        <h2>Table Tennis Fixtures</h2>
+        <div class="fixture-container">
+            <div class="fixture-item" th:each="fixture : ${fixtures}" th:if="${fixture.sportName} == 'Table Tennis'">
+                <h3 th:text="${fixture.getPlayer1().getFullName()} + ' vs ' + ${fixture.getPlayer2().getFullName()}"></h3>
+                <div class="players">
+                    <div class="player">
+                        <span th:text="${fixture.getPlayer1().getFullName()}"></span>
+                        <span class="score" th:text="${fixture.player1Score}"></span>
+                    </div>
+                    <div class="player">
+                        <span class="score" th:text="${fixture.player2Score}"></span>
+                        <span th:text="${fixture.getPlayer2().getFullName()}"></span>
+                    </div>
+                </div>
+                <div class="status" th:text="${fixture.isFinished() ? 'Played' : 'Upcoming'}"></div>
+            </div>
+            <div class="no-matches" style="display:none;">No matches</div>
+        </div>
+    </div>
+
+    <div id="pool-section" class="sport-section">
+        <h2>Pool Fixtures</h2>
+        <div class="fixture-container">
+            <div class="fixture-item" th:each="fixture : ${fixtures}" th:if="${fixture.sportName} == 'Pool'">
+                <h3 th:text="${fixture.getPlayer1().getFullName()} + ' vs ' + ${fixture.getPlayer2().getFullName()}"></h3>
+                <div class="players">
+                    <div class="player">
+                        <span th:text="${fixture.getPlayer1().getFullName()}"></span>
+                        <span class="score" th:text="${fixture.player1Score}"></span>
+                    </div>
+                    <div class="player">
+                        <span class="score" th:text="${fixture.player2Score}"></span>
+                        <span th:text="${fixture.getPlayer2().getFullName()}"></span>
+                    </div>
+                </div>
+                <div class="status" th:text="${fixture.isFinished() ? 'Played' : 'Upcoming'}"></div>
+            </div>
+            <div class="no-matches" style="display:none;">No matches</div>
+        </div>
+    </div>
+</main>
+
+<script th:src="@{/fixture/javascript/fixture.js}" defer></script>
+</body>
+</html>

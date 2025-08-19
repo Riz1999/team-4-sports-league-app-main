@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Rankings</title>
+    <link rel="stylesheet" th:href="@{/navbarcss/navbar.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/rankings/stylesheet/rankings.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="header">
+    <h1><a class="logo" href="/">CreditSafe</a></h1>
+    <button class="menu-toggle">☰</button>
+</div>
+
+<nav class="slide-navbar">
+    <div class="navbar-container">
+        <ul>
+            <li><a href="/home">home</a></li>
+            <li><a href="/rankings">rankings</a></li>
+            <li><a href="/fixture">fixture</a></li>
+
+
+
+        </ul>
+    </div>
+</nav>
+
+
+<nav class="navbar">
+    <div class="list_container">
+        <ul>
+            <li><a  href="/">CreditSafe</a></li>
+        </ul>
+
+    </div>
+    <div class="list_container">
+        <ul>
+            <li><a href="/home">home</a></li>
+            <li><a href="/rankings">rankings</a></li>
+            <li><a href="/fixture">fixture</a></li>
+            <li><a href="#about">about</a></li>
+        </ul>
+    </div>
+
+    <div class="list_container">
+        <ul>
+            <li><a href="/auth">login</a></li>
+            <li><a href="/logout">logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+</div>
+
+
+<nav th:replace="fragments/navbar :: navbar"></nav>
+
+<section class="ranking-container">
+    <header>
+        <nav class="tabs">
+            <button
+                    onclick="location.href='/rankings?sport=Dart'"
+                    class="tab"
+                    th:classappend="${selectedSport == 'Dart' ? ' active' : ''}">
+                <i class="fas fa-bullseye"></i> Darts
+            </button>
+            <button
+                    onclick="location.href='/rankings?sport=Table Tennis'"
+                    class="tab"
+                    th:classappend="${selectedSport == 'Table Tennis' ? ' active' : ''}">
+                <i class="fas fa-table-tennis"></i> Tennis
+            </button>
+            <button
+                    onclick="location.href='/rankings?sport=Pool'"
+                    class="tab"
+                    th:classappend="${selectedSport == 'Pool' ? ' active' : ''}">
+                <img th:src="@{/images/rankings/billiard.png}" alt="Pool Icon" style="width: 20px; height: 20px; margin-right: 8px;"> Pool
+            </button>
+        </nav>
+    </header>
+
+    <!-- Search Form -->
+    <form class="search-form" aria-label="Search Players by Name" method="get" action="/rankings">
+        <input type="hidden" name="sport" th:value="${selectedSport}" />
+        <label for="search-name"></label>
+        <input type="text" id="search-name" name="search" class="filter" placeholder="Player name"
+               th:value="${searchQuery}"/>  <!-- Retain search value after form submission -->
+        <button class="search-button" type="submit" id="search-button">Search</button>
+    </form>
+
+    <!-- Filter Form for Sorting -->
+    <form class="filters" aria-label="Filter Players" method="get" action="/rankings">
+        <input type="hidden" name="sport" th:value="${selectedSport}" />
+
+        <label for="sort-by">Sort by:</label>
+        <select id="sort-by" name="sort" class="filter" th:value="${selectedSort}">
+            <option value="win_count" th:selected="${selectedSort == 'win_count'}">Wins</option>
+            <option value="loss_count" th:selected="${selectedSort == 'loss_count'}">Losses</option>
+        </select>
+        <button class="filter-button" type="submit" id="apply-filter">Apply Filter</button>
+    </form>
+
+
+        <main id="rankings" class="scrollable">
+            <div class="player" th:each="player : ${players}">
+                <div class="player-info">
+                    <div class="player-rank" th:text="${player.ranking}"></div>
+                    <a th:href="@{/player/{id}(id=${player.userId})}" th:text="${player.name}" class="player-name" aria-label="View player profile"></a>
+                </div>
+                <div class="player-stats">
+                    Wins: <span th:text="${player.winCount}"></span> |
+                    Losses: <span th:text="${player.lossCount}"></span>
+                </div>
+            </div>
+            <div th:if="${players.size() == 0}" class="no-results">
+                <p>No players found for the selected sport.</p>
+            </div>
+        </main>
+
+
+</section>
+
+<footer class="footer">
+    <div th:replace="fragments/footer :: footer"></div>
+</footer>
+
+<script th:src="@{/navbarjs/navbar.js}"></script>
+<script th:src="@{/rankings/javascript/rankings.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+<!--  <link rel="stylesheet" type="text/css" th:href="@{/rankings/stylesheet/rankings.css}">-->
+  <title>Title</title>
+</head>
+<body>
+<div th:fragment="banner">
+
+  <section class="banner-section">
+
+    <div class="intro-section">
+      <h1> Internal Sports Website for CreditSafe <br>
+        <span class="slogan">Ignite Your Competitive Spirit!</span></h1>
+
+      <p>
+        Welcome to <span>CreditSafe.UK’s Internal Sports Website</span>, where teamwork meets friendly competition, and passion fuels performance!
+        This dynamic platform is your one-stop destination to explore thrilling game rules, track player rankings,
+        and stay up-to-date with the latest fixtures and results across our exciting internal sports leagues.
+        Whether you’re a ping-pong pro, a pool table wizard, or a dartboard sharpshooter, there’s something here for everyone to <span>unleash their inner champion</span>.
+      </p>
+      <p>
+        Dive into the fun, connect with colleagues, and experience the perfect blend of camaraderie and competition.
+        <span>Because at CreditSafe.UK, we believe that great teams don’t just work hard—they play hard too!</span>
+      </p>
+    </div>
+
+    <div id="dart-section" class="content-section">
+      <section class="banner">
+        <div class="button-container">
+          <button class="btn prev"><i class="fa-solid fa-angles-left"></i></button>
+        </div>
+
+        <div class="carousel">
+          <div class="slide" style="--i: 0">
+            <header>
+              <h3>table tennis</h3>
+            </header>
+            <ul th:if="${tennisPlayers != null && !tennisPlayers.isEmpty()}" th:each="player : ${tennisPlayers}">
+              <li>
+                <span class="player-rank" th:text="${player.ranking}"></span>.
+                <span class="player-name" th:text="${player.name}"></span> -
+                Wins: <span th:text="${player.winCount}"></span> |
+                Losses: <span th:text="${player.lossCount}"></span>
+              </li>
+            </ul>
+            <p th:if="${tennisPlayers == null || tennisPlayers.isEmpty()}">No Table Tennis players available.</p>
+            <div class="btn-banner-container">
+              <a href="/rankings?sport=Table%20Tennis"  class="btn-banner">explore more</a>
+            </div>
+
+          </div>
+
+          <div class="slide" style="--i: 1">
+            <header>
+              <h3>Rankings darts</h3>
+            </header>
+
+            <ul th:if="${players != null && !players.isEmpty()}" th:each="player : ${players}">
+              <li>
+                <!-- Combine ranking, name, wins, and losses into one line -->
+                <span class="player-rank" th:text="${player.ranking}"></span>.
+                <span class="player-name" th:text="${player.name}"></span> -
+                Wins: <span th:text="${player.winCount}"></span> |
+                Losses: <span th:text="${player.lossCount}"></span>
+              </li>
+            </ul>
+            <div class="btn-banner-container">
+              <a href="rankings?sport=Dart" class="btn-banner">explore more</a>
+            </div>
+
+          </div>
+          <div class="slide" style="--i: 2">
+            <header>
+              <h3>rankings pool</h3>
+            </header>
+            <ul th:if="${poolPlayers != null && !poolPlayers.isEmpty()}" th:each="player : ${poolPlayers}">
+              <li>
+                <span class="player-rank" th:text="${player.ranking}"></span>.
+                <span class="player-name" th:text="${player.name}"></span> -
+                Wins: <span th:text="${player.winCount}"></span> |
+                Losses: <span th:text="${player.lossCount}"></span>
+              </li>
+            </ul>
+            <p th:if="${poolPlayers == null || poolPlayers.isEmpty()}">No Table Tennis players available.</p>
+            <div class="btn-banner-container">
+              <a href="/rankings?sport=Pool" class="btn-banner">explore more</a>
+            </div>
+
+          </div>
+          <div class="slide" style="--i: 3">
+            <header>
+              <h3>fixture</h3>
+            </header>
+            <ul th:if="${topFixtures != null && !topFixtures.isEmpty()}" th:each="topFixture, iterStat  : ${topFixtures}">
+              <li>
+                <span class="fixture-number" th:text="${iterStat.index + 1}"></span>.
+                <span class="player-name" th:text="${topFixture.getPlayer1().fullName}"></span> -
+                <span class="player-name" th:text="${topFixture.getPlayer2().fullName}"></span>
+              </li>
+            </ul>
+            <p th:if="${topFixtures == null || topFixtures.isEmpty()}">No Fixtures available.</p>
+            <div class="btn-banner-container">
+              <a href="/fixture" class="btn-banner">explore more</a>
+            </div>
+
+          </div>
+          <div class="slide" style="--i: 4">
+            <header>
+              <h3>game rules</h3>
+            </header>
+            <ul>
+              <li><a class="game-rules" href="/rules?game=Table%20Tennis"><span class="game-rule">table tennis</span></a></li>
+              <li><a class="game-rules" href="rules?game=Pool"><span class="game-rule">pool</span></a></li>
+              <li><a class="game-rules" href="rules?game=Dart"><span class="game-rule">dart</span></a></li>
+            </ul>
+            <div class="btn-banner-container">
+              <a href="/rules" class="btn-banner">all rules</a>
+            </div>
+
+          </div>
+        </div>
+        <div class="button-container">
+          <button class="btn next"><i class="fa-solid fa-angles-right"></i></button>
+        </div>
+
+      </section>
+
+    </div>
+  </section>
+
+
+<script th:src="@{/rankings/javascript/rankings.js}"></script>
+
+  </div>
+
+</body>
+</html>

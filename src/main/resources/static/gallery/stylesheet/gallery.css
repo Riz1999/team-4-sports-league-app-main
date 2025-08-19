@@ -1,0 +1,240 @@
+/* General reset and styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Roboto, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--baby-powder);
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+    url("/images/bg_photo.jpg") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Container Layout */
+main {
+    padding: 30px;
+    margin-top: 40px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--baby-powder);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1rem;
+}
+
+/* Upload Form Styling - Smaller */
+.upload-section {
+    top: var(--header-height); /* This ensures the upload section sits below the navbar */
+    padding: 10px;
+    text-align: center;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 500px; /* Ensure a reasonable max width */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Form and button styles */
+.upload-section input[type="file"] {
+    padding: 8px;
+    border: 2px solid rgba(193, 135, 72, 1);
+    border-radius: 4px;
+}
+
+.upload-section button {
+    background-color: rgba(193, 135, 72, 1); /* Caramel color */
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.upload-section button:hover {
+    color: var(--baby-powder);
+    transform: translateY(-3px);
+}
+
+.upload-section button:active {
+    background-color: rgba(193, 135, 72, 0.8);
+}
+
+/* Gallery Section */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Keep this unchanged */
+    gap: 50px;
+    padding: 20px;
+    margin: 0 auto; /* Center the gallery container */
+}
+
+
+.gallery-item {
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    justify-items: center;
+    justify-content: center;
+    padding: 10px; /* Space between image and frame */
+    display: flex;
+    align-items: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    border-radius: 10px; /* Slight rounding for image corners */
+    object-fit: cover;
+}
+
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+#file-upload {
+    background-color: rgba(193, 135, 72, 1); /* Caramel color */
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.image-form{
+    display: flex;
+    justify-content: center;
+}
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    main {
+        padding: 20px;
+    }
+
+    .upload-section {
+        width: 90%; /* Reduce width for tablets */
+        padding: 15px; /* Add padding for a cleaner layout */
+    }
+
+    .upload-section input[type="file"] {
+        width: 100%; /* Ensure file input takes full width */
+    }
+
+    .upload-section button {
+        font-size: 0.9rem; /* Slightly smaller text for buttons */
+        width: 100%; /* Make the button full-width for consistency */
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Smaller gallery items */
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .upload-section {
+        width: 80%; /* Narrow the section further for smaller devices */
+    }
+
+    .upload-section input[type="file"] {
+        font-size: 0.9rem; /* Make text smaller for better alignment */
+    }
+
+    .upload-section button {
+        font-size: 0.9rem; /* Keep button text proportional */
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Smaller gallery items */
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 15px;
+    }
+
+    .upload-section {
+        width: 95%; /* Almost full width on mobile */
+    }
+
+    .upload-section input[type="file"],
+    .upload-section button {
+        font-size: 0.8rem; /* Adjust font size for mobile screens */
+    }
+
+    .upload-section button {
+        padding: 8px 5px; /* Adjust button padding for smaller screens */
+        width: 100%; /* Full-width button for a mobile-friendly layout */
+    }
+
+    .gallery {
+        grid-template-columns: 1fr; /* Single column for smaller screens */
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .gallery-item p {
+        font-size: 0.9rem; /* Adjust text size for readability */
+    }
+}
+
+@media (max-width: 320px) {
+    main {
+        padding: 10px;
+    }
+
+    .upload-section {
+        width: 100%; /* Utilize entire screen space */
+        padding: 10px; /* Adjust padding for very small screens */
+    }
+
+    .upload-section input[type="file"],
+    .upload-section button {
+        font-size: 0.75rem; /* Make text even smaller for compact screens */
+    }
+
+    .upload-section button {
+        padding: 6px 5px; /* Ensure proper touch area */
+    }
+
+    .gallery {
+        grid-template-columns: 1fr; /* One item per row */
+    }
+
+    .gallery-item p {
+        font-size: 0.8rem; /* Make text smaller for very small screens */
+    }
+
+    h1 {
+        font-size: 1.2rem; /* Small screen font size */
+    }
+}

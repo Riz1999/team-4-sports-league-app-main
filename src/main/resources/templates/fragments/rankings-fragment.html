@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="playerList(players)">
+    <div th:if="${players != null && !players.isEmpty()}" th:each="player : ${players}">
+        <div class="player">
+            <div class="player-info">
+
+                <span class="player-rank" th:text="${player.ranking}"></span>
+                <span class="player-name" th:text="${player.name}"></span>
+            </div>
+            <div class="player-stats">
+                Wins: <span th:text="${player.winCount}"></span> |
+                Losses: <span th:text="${player.lossCount}"></span>
+            </div>
+        </div>
+    </div>
+    <div th:if="${players == null || players.isEmpty()}">
+        <p>No players available.</p>
+    </div>
+</div>
+
+</body>
+</html>

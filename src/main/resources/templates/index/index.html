@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/index/index.css">
+  <link rel="stylesheet" th:href="@{/bannercss/banner.css}">
+  <link rel="stylesheet" th:href="@{/navbarcss/navbar.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+  <title>Document</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/banner :: banner}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<script th:src="@{/navbarjs/navbar.js}"></script>
+<script th:src="@{/bannerjs/banner.js}"></script>
+<script th:src="@{/feedbackjs/feedback.js}"></script>
+</body>
+</html>

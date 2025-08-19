@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <title>Game Rules</title>
+    <link rel="stylesheet" href="">
+    <link rel="stylesheet" th:href="@{/navbarcss/navbar.css}">
+    <link rel="stylesheet" href="/gameRulescss/gameRulescss.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<section class="game-rule-section">
+
+    <div th:if="${rules != null}">
+        <div class="allGame-rule-list">
+            <h2 th:text="'Rules for ' + ${gameName}"></h2>
+            <ol>
+                <li th:each="rule : ${rules}" th:text="${rule}"></li>
+            </ol>
+        </div>
+    </div>
+
+
+    <div th:if="${groupedRules != null}">
+        <div class="allGame-rule-list" th:each="game : ${groupedRules}">
+            <h2 class="animate-in" th:text="'Rules for ' + ${game.key}"></h2>
+            <ol>
+                <li th:each="rule : ${game.value}" th:text="${rule.rules}"></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/feedbackjs/feedback.js}"></script>
+<script th:src="@{/navbarjs/navbar.js}"></script>
+</body>
+</html>

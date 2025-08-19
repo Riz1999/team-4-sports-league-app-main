@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Details</title>
+    <link rel="stylesheet" href="/navbarcss/navbar.css">
+    <link rel="stylesheet" type="text/css" href="/player/stylesheet/player.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <section class="player-details">
+        <header class="name-email-color">
+            <h1 th:text="${userSportStats[0].fullName}"></h1>
+            <p><strong>Email:</strong> <span class="email-text" th:text="${userSportStats[0].email}"></span></p>
+        </header>
+    </section>
+    <section class="player-details">
+        <article class="sport-branch-container">
+            <div class="sport-branch-element" th:each="stat : ${userSportStats}">
+                <h3 th:text="${stat.sportName}"></h3>
+                <p><strong>Games Played:</strong> <span th:text="${stat.playedGamesCount}"></span></p>
+                <p><strong>Wins:</strong> <span th:text="${stat.wins}"></span></p>
+                <p><strong>Losses:</strong> <span th:text="${stat.losses}"></span></p>
+                <div th:with="totalGames=${stat.wins + stat.losses}, winPercentage=${(stat.wins + stat.losses) > 0 ? (stat.wins * 100) / (stat.wins + stat.losses) : 0}">
+                    <div class="progress-container">
+                        <div class="progress-bar win-bar"
+                             th:style="'width: ' + ${winPercentage} + '%'"
+                             th:text="${(stat.wins + stat.losses) > 0 ? winPercentage + '%' : '0%'}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+    <!-- Fixtures Section -->
+    <section class="fixtures">
+        <header>
+            <h1>Previous and Upcoming matches</h1>
+            <div class="filters">
+                <button id="all" class="filter-button">All</button>
+                <button id="previous" class="filter-button">Previous</button>
+                <button id="upcoming" class="filter-button">Upcoming</button>
+            </div>
+            <div id="fixture-container">
+                <div id="no-matches" class="no-matches-message" style="display:none;">
+                    <p>No matches found.</p>
+                </div>
+            </div>
+        </header>
+
+        <article class="fixture-container">
+            <div id="fixtures-container" th:each="game : ${fixtures}" class="fixture-container-element" th:data-finished="${game.finished}">
+                    <p><strong>Sport branch:</strong>
+                        <span th:text="${game.sportName}"></span>
+                    </p>
+                    <p><strong>Opponent:</strong>
+                        <span th:text="${game.player1.id == userSportStats[0].userId ? game.player2.fullName : game.player1.fullName}"></span>
+                    </p>
+
+                    <!-- Show score, default to "?" for upcoming matches -->
+                    <p><strong>Score:</strong>
+                        <span th:text="${game.finished ? (game.player1.id == userSportStats[0].userId ? game.player2Score : game.player1Score) : '?'}"></span>
+                        -
+                        <span th:text="${game.finished ?
+                    (game.player1.id == userSportStats[0].userId ? game.player1Score : game.player2Score) : '?'}"></span>
+                    </p>
+
+                    <!-- Show outcome, default to "?" for upcoming matches -->
+                    <p><strong>Outcome:</strong>
+                        <span th:text="${game.finished ?
+                    ((game.player1.id == userSportStats[0].userId) ?
+                        (game.player1Score > game.player2Score ? 'Win' : 'Loss') :
+                        (game.player2Score > game.player1Score ? 'Win' : 'Loss')) : '?'}"></span>
+                    </p>
+
+                    <!-- Match Status -->
+                    <p><strong>Status:</strong>
+                        <span th:text="${game.finished ? 'Finished' : 'Upcoming'}"></span>
+                    </p>
+                </div>
+        </article>
+
+    </section>
+
+</div>
+<script th:src="@{/rankings/javascript/rankings.js}"></script>
+<script src="/navbarjs/navbar.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const allButton = document.getElementById('all');
+        const previousButton = document.getElementById('previous');
+        const upcomingButton = document.getElementById('upcoming');
+        const fixturesContainer = document.getElementById('fixtures-container');
+        const noMatchesMessage = document.getElementById('no-matches'); // Message element
+
+        // Initially, show all fixtures
+        let allFixtures = document.querySelectorAll('.fixture-container-element');
+        displayFixtures(allFixtures);
+
+        // Filter the fixtures based on selected type
+        allButton.addEventListener('click', function() {
+            filterFixtures('all');
+            setActiveButton(allButton);
+        });
+
+        previousButton.addEventListener('click', function() {
+            filterFixtures('previous');
+            setActiveButton(previousButton);
+        });
+
+        upcomingButton.addEventListener('click', function() {
+            filterFixtures('upcoming');
+            setActiveButton(upcomingButton);
+        });
+
+        // Function to set the active class on the clicked button
+        function setActiveButton(button) {
+            // Remove the 'active' class from all buttons
+            allButton.classList.remove('active');
+            previousButton.classList.remove('active');
+            upcomingButton.classList.remove('active');
+
+            // Add the 'active' class to the clicked button
+            button.classList.add('active');
+        }
+
+        function filterFixtures(filterType) {
+            let filteredFixtures = [];
+            allFixtures.forEach(function(fixture) {
+                const isFinished = fixture.dataset.finished === 'true'; // Get finished status from data attribute
+
+                switch (filterType) {
+                    case 'all':
+                        filteredFixtures.push(fixture);
+                        break;
+                    case 'previous':
+                        if (isFinished) {
+                            filteredFixtures.push(fixture);
+                        }
+                        break;
+                    case 'upcoming':
+                        if (!isFinished) {
+                            filteredFixtures.push(fixture);
+                        }
+                        break;
+                }
+            });
+
+            allFixtures.forEach(fixture => fixture.style.display = 'none');
+
+            displayFixtures(filteredFixtures);
+        }
+
+        function displayFixtures(fixtures) {
+            if (fixtures.length === 0) {
+                noMatchesMessage.style.display = 'block';
+            } else {
+                noMatchesMessage.style.display = 'none';
+                fixtures.forEach(function(fixture) {
+                    fixture.style.display = 'block';
+                });
+            }
+        }
+    });
+</script>
+</body>
+</html>

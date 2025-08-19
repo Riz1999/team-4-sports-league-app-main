@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile page</title>
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/navbarcss/navbar.css">
+    <link rel="stylesheet" type="text/css" href="/profile/stylesheet/profile.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <section class="player-details">
+        <h1>Hey <span th:text="${fullName}"></span>!</h1>
+        <p>Your game, your stats, your progress—everything in one place. Keep pushing, keep winning, and let’s make every move count on your sports journey!</p>
+        <h2>Your Sports Branches</h2>
+        <div th:if="${#lists.isEmpty(sportNames)}">
+            <p>You haven't joined any sports yet. Check out the available sports to join!</p>
+        </div>
+        <article class="sport-branch-container">
+            <div th:each="sport : ${sportNames}" class="sport-branch-element">
+                <div th:text="${sport}"></div>
+                <!-- Add an onClick handler to show confirmation dialog -->
+                <form action="/profile/removeSport" method="post" onsubmit="return confirmRemoval()">
+                    <input type="hidden" name="sportName" th:value="${sport}">
+                    <button type="submit" class="remove-and-join-sport-button">
+                        <i class="bx bx-minus"></i>
+                    </button>
+                </form>
+            </div>
+        </article>
+        <h2 th:if="${!#lists.isEmpty(sportsNotParticipatingIn)}">Available Sports to Join</h2>
+            <p th:if="${#lists.isEmpty(sportsNotParticipatingIn)}">You are participating in all the sports!</p>
+
+        <article class="sport-branch-container">
+            <div class="sport-branch-element" th:each="sport : ${sportsNotParticipatingIn}">
+                <div th:text="${sport}"></div>
+                <form action="/profile/joinSport" method="post" onsubmit="return validateForm()">
+                    <input type="hidden" name="sportName" th:value="${sport}">
+                    <button type="submit" class="remove-and-join-sport-button">
+                        <i class="bx bx-plus"></i>
+                    </button>
+                </form>
+            </div>
+            <div th:if="${errorMessage}">
+                <p class="error-message" style="color: red;">[[${errorMessage}]]</p>
+            </div>
+        </article>
+    </section>
+    <section class="fixtures">
+        <div class="fixture-info">
+            <h2>Upcoming Game Details</h2>
+            <div th:if="${message}" style="color: lightgreen">
+                <p th:text="${message}"></p>
+            </div>
+            <div th:if="${errorMessageForFixture}" style="color: tomato" >
+                <p th:text="${errorMessageForFixture}"></p>
+            </div>
+            <div th:if="${#lists.isEmpty(userFixtures)}" style="color:rgb(193, 135, 72)">
+                <p>No upcoming games</p>
+            </div>
+            <table class="fixture-table" th:unless="${#lists.isEmpty(userFixtures)}">
+                <thead>
+                <tr>
+                    <th>Sport Name</th>
+                    <th>Player 1</th>
+                    <th>Player 2</th>
+                    <th>Player 1 Score</th>
+                    <th>Player 2 Score</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fixture : ${userFixtures}">
+                    <td th:text="${fixture.sportName}"></td>
+                    <td th:text="${fixture.player1.fullName}"></td>
+                    <td th:text="${fixture.player2.fullName}"></td>
+                    <!-- Editable score fields inside one form -->
+                    <form action="/profile/updateFixture" method="post" id="scoreForm">
+                        <input type="hidden" name="fixtureId" th:value="${fixture.gameResultId}">
+                        <td>
+                            <input type="number" name="player1Score" th:value="${fixture.player1Score}" min="0" required>
+                        </td>
+                        <td>
+                            <input type="number" name="player2Score" th:value="${fixture.player2Score}" min="0" required>
+                        </td>
+                        <td>
+                            <button type="submit" class="save-btn">Save</button>
+                        </td>
+                    </form>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<script src="/navbarjs/navbar.js"></script>
+<script>
+    // Function to show a confirmation dialog before removing a sport
+    function confirmRemoval() {
+        return confirm("Are you sure you want to remove this sport?");
+    }
+    function validateForm() {
+        const sportName = document.querySelector('input[name="sportName"]').value;
+        if (!sportName) {
+            alert('Please select a sport');
+            return false;
+        }
+        return true;
+    }
+</script>
+</body>
+</html>

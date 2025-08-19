@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+
+    <link rel="stylesheet" th:href="@{/navbarcss/navbar.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/contactUsCss/contact-us.css">
+
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="contact-us-container">
+    <h1>Contact Us</h1>
+    <p id="about-us-description"></p>
+
+    <div class="company-box">
+
+        <section class="company-info" id="about-us-info"></section>
+
+
+        <section>
+            <form class="contact-us-form" id="contact-form">
+                <h2>Send Us a Message</h2>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" maxlength="20" required>
+                <div class="contact-counter"   id="nameCounter">0 / 20 characters</div>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" maxlength="50" required>
+                <div class="contact-counter" id="emailCounter">0 / 50 characters</div>
+
+                <label for="tel_number">Telephone Number:</label>
+                <input type="text" id="tel_number" name="tel_number" maxlength="20" required>
+                <div class="contact-counter" id="telNumberCounter">0 / 20 characters</div>
+
+                <button type="button" onclick="validateAndSubmitContactForm()">Send Message</button>
+            </form>
+        </section>
+    </div>
+</div>
+<div id="popupMessage" class="popup hidden">
+    <p id="popupText"></p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+
+<div id="contactConfirmationModal" class="confirmation-modal" aria-hidden="true" role="dialog">
+    <div id="confirmationContent">
+        <p id="confirmationMessage">Are you sure you want to send this message?</p>
+        <div id="modalButtons">
+            <button class="modalButton yesButton" onclick="submitContactForm()">Yes</button>
+            <button class="modalButton noButton" onclick="closeConfirmationModal()">No</button>
+        </div>
+    </div>
+    <div id="envelope" class="envelope" aria-hidden="true">✉️</div>
+</div>
+
+
+
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="/navbarjs/navbar.js"></script>
+<script src="/contactUsjs/contactUs.js"></script>
+<script src="/feedbackjs/feedback.js"></script>
+
+</body>
+</html>

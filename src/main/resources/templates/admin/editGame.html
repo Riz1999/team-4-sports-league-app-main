@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/navbarcss/navbar.css">
+    <link rel="stylesheet" type="text/css" href="/admin/stylesheet/dashboard.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <section class="edit-game">
+        <h1>Edit Game</h1>
+        <form action="/admin/updateGame" method="post">
+            <input type="hidden" name="fixtureId" th:value="${fixture.gameResultId}">
+
+            <label for="player1Score" th:text="${fixture.player1.getFullName()}"></label>
+            <input type="number" id="player1Score" name="player1Score" th:value="${fixture.player1Score}" required>
+
+            <label for="player2Score" th:text="${fixture.player2.getFullName()}"></label>
+            <input type="number" id="player2Score" name="player2Score" th:value="${fixture.player2Score}" required>
+
+            <label for="isFinished">Game Finished</label>
+            <input type="checkbox" id="isFinished" name="isFinished" th:checked="${fixture.isFinished}" value="true">
+
+            <button type="submit">Update Game</button>
+        </form>
+    </section>
+</div>
+<script src="/navbarjs/navbar.js"></script>
+</body>
+</html>

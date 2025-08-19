@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/navbarcss/navbar.css">
+    <link rel="stylesheet" type="text/css" href="/admin/stylesheet/dashboard.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+   <div class="container">
+    <section class="player-details">
+        <h1>Hey <span th:text="${fullName}"></span>!</h1>
+        <p>The control is in your hands. Update scores and manage game statuses to keep everything on track!</p>
+    </section>
+    <section class="fixtures">
+        <h2>Game Details</h2>
+        <div class="filter-section">
+            <label for="sportFilter">Select Sport</label>
+            <select id="sportFilter">
+                <option value="all">All Sports</option>
+                <option value="dart">Dart</option>
+                <option value="pool">Pool</option>
+                <option value="table tennis">Table Tennis</option>
+            </select>
+
+            <label for="statusFilter">Select Status</label>
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="played">Played</option>
+                <option value="upcoming">Upcoming</option>
+            </select>
+
+            <label for="playerFilter">Filter by Player</label>
+            <input type="text" id="playerFilter" placeholder="Search by Player Name">
+
+            <button id="applyFilter">Apply Filter</button>
+            <button id="clearFilter">Clear Filter</button>
+        </div>
+
+        <div class="fixture-info">
+            <div th:if="${message}" style="color: lightgreen">
+                <p th:text="${message}"></p>
+            </div>
+            <table class="fixture-table">
+                <thead>
+                <tr>
+                    <th>Sport Name</th>
+                    <th>Player 1</th>
+                    <th>Player 2</th>
+                    <th>Player 1 Score</th>
+                    <th>Player 2 Score</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fixture : ${fixtures}">
+                    <td th:text="${fixture.sportName}"></td>
+                    <td th:text="${fixture.player1.fullName}"></td>
+                    <td th:text="${fixture.player2.fullName}"></td>
+                    <td th:text="${fixture.player1Score}"></td>
+                    <td th:text="${fixture.player2Score}"></td>
+                    <td th:text="${fixture.finished ? 'Played' : 'Upcoming'}"></td>
+                    <td>
+                        <a th:href="@{/admin/editGame(fixtureId=${fixture.gameResultId})}" class="edit-btn">Edit</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+        <section class="player-details">
+            <h2>Feedback List</h2>
+            </section>
+       <section class="fixtures">
+      <div class="fixture-info">
+        <table  class="fixture-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Feedback</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="feedback : ${feedbacks}" th:classappend="${feedback.approved} ? 'table-success' : 'table-warning'">>
+                <td th:text="${feedback.id}"></td>
+                <td th:text="${feedback.name}"></td>
+                <td th:text="${feedback.email}"></td>
+                <td th:text="${feedback.feedbackText}"></td>
+                <td th:text="${feedback.createdAt}"></td>
+                <td class="approve-btn">
+                    <form th:action="${feedback.approved} ? @{/admin/unapproveFeedback} : @{/admin/approveFeedback}" class="approved-btn" method="post" onsubmit="submitForm(event, this)">
+                        <input type="hidden" name="id" th:value="${feedback.id}" />
+                        <button  type="submit"
+                                 th:text="${feedback.approved} ? 'Revoke Approval' : 'Approve'"
+                                 th:class="${feedback.approved} ? 'btn btn-warning' : 'btn btn-success'">
+
+                        </button>
+                    </form>
+
+
+
+
+                    <form th:action="@{/admin/deleteFeedback}" method="post" onsubmit="event.preventDefault(); showFeedbackDeleteConfirmation(this);" class="approved-delete">
+                        <input type="hidden" name="id" th:value="${feedback.id}" />
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+
+
+
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+          <div id="feedbackDeleteConfirmationModal" class="feedback-delete-modal hidden">
+              <div class="feedback-modal-content">
+                  <p>Are you sure you want to delete this feedback?</p>
+                  <button class="modal-btn confirm-btn" onclick="confirmFeedbackDelete()">Yes, Delete</button>
+                  <button class="modal-btn cancel-btn" onclick="closeFeedbackDeleteModal()">Cancel</button>
+              </div>
+          </div>
+          </div>
+        </section>
+
+
+
+    <section class="player-details">
+
+        <h2>Contact Messages</h2>
+        </section>
+       <section class="fixtures">
+        <div class="fixture-info">
+            <table class="fixture-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Telephone</th>
+                    <th>Message Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="message-list">
+
+                <div id="deleteConfirmationModal" class="modal hidden">
+                    <div class="modal-content">
+                        <p>Are you sure you want to delete this message?</p>
+                        <button id="confirmDeleteButton" onclick="confirmDeleteMessage()">Yes, Delete</button>
+                        <button onclick="closeDeleteModal()">Cancel</button>
+                    </div>
+                </div>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+</div>
+<script src="/navbarjs/navbar.js"></script>
+<script src="/contactUsjs/contactUs.js"></script>
+<script src="/feedbackjs/feedback.js"></script>
+<script src="/admin/js/dashboard.js"></script>
+</body>
+</html>

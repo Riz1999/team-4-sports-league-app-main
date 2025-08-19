@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div th:fragment="footer">
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <h2>
+                    <a class="logo" href="/home" aria-label="Visit CreditSafe homepage">CreditSafe</a>
+                </h2>
+                <p>Your trusted partner for financial insights.</p>
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li>
+                            <a href="https://www.facebook.com" target="_blank" aria-label="Visit our Facebook page">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.twitter.com" target="_blank" aria-label="Visit our Twitter page">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com" target="_blank" aria-label="Visit our Instagram page">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com" target="_blank" aria-label="Visit our LinkedIn page">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <section id="feedbackSection" aria-labelledby="feedbackFormTitle">
+                <div class="feedbacks-list">
+                    <h2 id="feedbackFormTitle">Add Feedback</h2>
+                    <form action="/feedbacks/save#feedbackSection" method="post" id="feedbackForm">
+
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Name" maxlength="20" required aria-required="true">
+                        <div id="nameCounter" aria-live="polite">0 / 20 characters</div>
+                        <br>
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Email" maxlength="50" required aria-required="true">
+                        <div id="emailCounter" aria-live="polite">0 / 50 characters</div>
+                        <br>
+
+                        <label for="feedbackText">Feedback</label>
+                        <textarea id="feedbackText" name="feedbackText" placeholder="Type Text" maxlength="100" required aria-required="true"></textarea>
+                        <div id="feedbackCounter" aria-live="polite">0 / 100 characters</div>
+                        <br>
+
+                        <button type="button" onclick="showModal()" aria-label="Submit your feedback">Send</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="feedbackList" aria-labelledby="feedbackListTitle">
+                <h2 id="feedbackListTitle">Latest Feedback</h2>
+                <ul>
+                    <li th:each="feedback : ${approvedFeedbacks}">
+                        <h4 class="feedback-name" th:text="${feedback.name}" aria-label="Feedback author"></h4>
+                        <p class="feedback-p" th:text="${feedback.feedbackText}" aria-label="Feedback text"></p>
+                    </li>
+                </ul>
+                <div th:if="${#lists.isEmpty(approvedFeedbacks)}">
+                    <p>No feedback available yet. Be the first to leave feedback!</p>
+                </div>
+            </section>
+
+
+            <div id="confirmModal" aria-labelledby="confirmModalTitle" aria-hidden="true" role="dialog">
+                <div id="modalContent">
+                    <p id="confirmModalTitle">Are you sure you want to submit this feedback?</p>
+                    <div id="modalButtons">
+                        <button class="modalButton yesButton" onclick="submitFormWithAnimation()" aria-label="Confirm submission">Yes</button>
+                        <button class="modalButton noButton" onclick="closeModal()" aria-label="Cancel submission">No</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="envelope" class="envelope" aria-hidden="true">
+                ✉️
+            </div>
+
+            <div id="feedbackConfirmationModal" class="confirmation-modal" aria-hidden="true" role="dialog">
+                <div id="confirmationContent">
+                    <p id="confirmationMessage"></p>
+                    <button class="modalButton closeButton" onclick="closeConfirmationModal()" aria-label="Close confirmation">Close</button>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 CreditSafe. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
